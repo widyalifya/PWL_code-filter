@@ -9,6 +9,9 @@ class Login extends BaseController
 {
     public function index()
     {
+        if (session()->get('isLogin')) {
+            return redirect()->to('/');
+        }
         $data =[
             'title' => 'Login'
         ];
